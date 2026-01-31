@@ -1,0 +1,21 @@
+stages:
+  - test
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+cache:
+  paths:
+    - .m2/repository/
+
+test_suite:
+  stage: test
+  image: maven:3.8.4-openjdk-11
+  script:
+    - mvn clean test
+  artifacts:
+    when: always
+    paths:
+      - target/surefire-reports/
+      - logs/
+    expire_in: 1 week
